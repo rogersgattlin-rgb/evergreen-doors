@@ -11,21 +11,21 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an Info Call | Evergreen Doors Marketing</title>
-<meta name="description" content="Book a free 20-minute info call with Evergreen Doors Marketing. Answer a few quick questions, then pick a time.">
+<meta name="description" content="Book a free 20-minute info call with Evergreen Doors Marketing. A few quick questions, one at a time, then pick a time.">
 <meta name="theme-color" content="#1F3A2B">
 <link rel="canonical" href="https://evergreendoorsmarketing.com/book.html">
 <meta property="og:site_name" content="Evergreen Doors Marketing">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://evergreendoorsmarketing.com/book.html">
 <meta property="og:title" content="Book an Info Call | Evergreen Doors Marketing">
-<meta property="og:description" content="Book a free 20-minute info call with Evergreen Doors Marketing. Answer a few quick questions, then pick a time.">
+<meta property="og:description" content="Book a free 20-minute info call with Evergreen Doors Marketing. A few quick questions, one at a time, then pick a time.">
 <meta property="og:image" content="https://evergreendoorsmarketing.com/gattlin.jpg">
 <meta property="og:image:width" content="880">
 <meta property="og:image:height" content="1100">
 <meta property="og:image:alt" content="Gattlin Rogers, founder of Evergreen Doors Marketing">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Book an Info Call | Evergreen Doors Marketing">
-<meta name="twitter:description" content="Book a free 20-minute info call with Evergreen Doors Marketing. Answer a few quick questions, then pick a time.">
+<meta name="twitter:description" content="Book a free 20-minute info call with Evergreen Doors Marketing. A few quick questions, one at a time, then pick a time.">
 <meta name="twitter:image" content="https://evergreendoorsmarketing.com/gattlin.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,8 +88,35 @@ legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0;color:var(--i
 .calendly-inline-widget{min-width:300px;height:1000px;margin-top:24px;background:var(--white);border:1px solid var(--line)}
 .edit{background:none;border:0;padding:0;font:600 15px var(--sans);color:var(--spruce);text-decoration:underline;cursor:pointer}
 .fallback{margin-top:16px;font-size:15px;color:var(--soft)}
+/* one question at a time */
+.qbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:28px}
+.qbar span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s ease}
+.qcount{font-size:14px;font-weight:600;color:var(--soft);margin-top:10px}
+.q[hidden]{display:none}
+.q{animation:qin .25s ease}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.q{animation:none}.qbar span{transition:none}}
+.q h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,34px);line-height:1.15;color:var(--spruce);margin-bottom:6px;text-wrap:balance}
+.q h2 label{font:inherit;color:inherit;margin:0;display:inline}
+.q legend{margin-bottom:0}
+.q h2 .opt{font-family:var(--sans);font-size:16px;font-weight:400;color:var(--soft)}
+.q .hint{color:var(--soft);font-size:15px;margin-bottom:16px}
+.q input:not([type=checkbox]):not([type=radio]),.q textarea{font-size:18px;padding:14px 16px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:500 17px/1.3 var(--sans);color:var(--ink);background:var(--paper);border:1px solid #C7D0C3;border-radius:6px;padding:14px 16px;cursor:pointer}
+.choice:hover{border-color:var(--moss)}
+.choice[aria-checked=true]{border-color:var(--spruce);background:#EEF2EC;box-shadow:inset 0 0 0 1px var(--spruce)}
+.choice b{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #C7D0C3;border-radius:4px;font:600 13px var(--sans);color:var(--soft);flex:none;background:var(--white)}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.qback{background:none;border:0;padding:8px 0;font:600 15px var(--sans);color:var(--body);cursor:pointer}
+.qback:hover{color:var(--spruce)}
+.qback[disabled]{visibility:hidden}
+.enter{font-size:13px;color:var(--soft);margin-left:auto}
+.qfoot{margin-top:18px;font-size:14px;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:24px var(--gutter);font-size:14px;color:var(--soft);text-align:center}
 @media (max-width:640px){
+  .enter{display:none}
+  .qnav .btn{flex:1}
   .row,.checks{grid-template-columns:1fr}
   .nav img{height:42px}
   .actions{flex-direction:column;align-items:stretch;text-align:center}
@@ -109,68 +136,54 @@ footer{border-top:1px solid var(--line);padding:24px var(--gutter);font-size:14p
   <section id="step1" aria-labelledby="q-title">
     <div class="steps" aria-hidden="true"><span class="on"><i>1</i>A few questions</span><span><i>2</i>Pick a time</span></div>
     <h1 id="q-title">Book an info call</h1>
-    <p class="intro">Answer a few quick questions so I can come prepared. It takes about two minutes, and then you'll pick a time that works for you.</p>
+    <p class="intro">A few quick questions, one at a time, so I can come prepared. About two minutes, then you pick a time.</p>
+    <div class="qbar" aria-hidden="true"><span id="qbar"></span></div>
+    <p class="qcount" id="qcount" aria-live="polite">Question 1 of 11</p>
 
     <div class="card">
       <form id="qform" novalidate>
-        <div class="row">
-          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="err">Enter your name.</p></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err">Enter a valid email address.</p></div>
+        <div class="q" data-q="0">
+          <div class="field"><h2><label for="name">First, what's your name?</label></h2><input id="name" name="name" autocomplete="name" required><p class="err">Enter your name.</p></div>
         </div>
-        <div class="field" id="phoneField"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+        <div class="q" data-q="1" hidden>
+          <div class="field"><h2><label for="email">What's the best email for you?</label></h2><p class="hint">Your booking confirmation goes here.</p><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err">Enter a valid email address.</p></div>
+        </div>
+        <div class="q" data-q="2" hidden>
+          <div class="field" id="phoneField"><h2><label for="phone">Phone number <span class="opt">(optional)</span></label></h2><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
           <label class="check consent"><input type="checkbox" id="sms_consent" name="sms_consent" value="yes"> <span><span id="smsText">Text me about my inquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span> Optional, and not required to book. <a href="privacy.html#sms">Privacy Policy</a></span></label>
           <p class="err">Add a phone number, or uncheck the text message box.</p></div>
-        <div class="row">
-          <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" required><p class="err">Enter your company name.</p></div>
-          <div class="field"><label for="website">Website <span class="opt">(optional)</span></label><input id="website" name="website" inputmode="url" placeholder="yourcompany.com"></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="industry">What kind of business is it?</label>
-            <select id="industry" name="industry" required>
-              <option value="">Choose one</option>
-              <option>Property or vacation rental management</option>
-              <option>Real estate</option>
-              <option>Home services</option>
-              <option>B2B or professional services</option>
-              <option>Other</option>
-            </select><p class="err">Choose the closest option.</p></div>
-          <div class="field"><label for="market">Main market or city</label><input id="market" name="market" placeholder="Provo, UT" required><p class="err">Enter your main market.</p></div>
+        <div class="q" data-q="3" hidden>
+          <div class="field"><h2><label for="company">What's your company called?</label></h2><input id="company" name="company" autocomplete="organization" required><p class="err">Enter your company name.</p></div>
         </div>
-        <div class="field"><label for="source">How do most of your new clients find you today?</label>
-          <select id="source" name="source" required>
-            <option value="">Choose one</option>
-            <option>Referrals and word of mouth</option>
-            <option>Online listings or search</option>
-            <option>Paid ads</option>
-            <option>Our own outreach</option>
-            <option>Not sure</option>
-          </select><p class="err">Choose the closest option.</p></div>
-        <fieldset class="field group" id="needs"><legend>What do you need help with? <span class="opt">(choose all that apply)</span></legend>
-          <div class="checks">
-            <label class="check"><input type="checkbox" name="needs" value="Lead lists"> Lead lists</label>
-            <label class="check"><input type="checkbox" name="needs" value="Outreach campaigns"> Outreach campaigns</label>
-            <label class="check"><input type="checkbox" name="needs" value="CRM and automation"> CRM and automation</label>
-            <label class="check"><input type="checkbox" name="needs" value="Website creation and redesign"> Website creation and redesign</label>
-            <label class="check"><input type="checkbox" name="needs" value="Organic social media content and creative"> Organic social media content and creative</label>
-            <label class="check"><input type="checkbox" name="needs" value="Not sure yet"> Not sure yet</label>
-          </div><p class="err">Choose at least one.</p></fieldset>
-        <div class="field"><label for="challenge">What's the biggest thing holding back your growth right now?</label><textarea id="challenge" name="challenge" maxlength="800" required></textarea><p class="err">Tell me a little about your biggest challenge.</p></div>
-        <div class="field"><label for="heard">How did you hear about Evergreen Doors?</label>
-          <select id="heard" name="heard" required>
-            <option value="">Choose one</option>
-            <option>Google search</option>
-            <option>Facebook</option>
-            <option>Instagram</option>
-            <option>LinkedIn</option>
-            <option>Referral from someone I know</option>
-            <option>A message or call from Evergreen Doors</option>
-            <option>Other</option>
-          </select><p class="err">Choose the closest option.</p></div>
-        <div class="actions">
-          <p>Used only to prepare for our call and follow up. <a href="privacy.html">Privacy Policy</a></p>
-          <button class="btn" type="submit">Continue to pick a time <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <div class="q" data-q="4" hidden>
+          <div class="field"><h2><label for="website">Do you have a website? <span class="opt">(optional)</span></label></h2><p class="hint">Leave it blank if you don't have one yet. That's what I'm here for.</p><input id="website" name="website" inputmode="url" placeholder="yourcompany.com"></div>
+        </div>
+        <div class="q" data-q="5" hidden>
+          <div class="field group1"><h2 id="h-industry">What kind of business is it?</h2><div class="choices" role="radiogroup" aria-labelledby="h-industry"><button type="button" class="choice" role="radio" aria-checked="false" data-for="industry" data-value="Property or vacation rental management"><b>A</b>Property or vacation rental management</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="industry" data-value="Real estate"><b>B</b>Real estate</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="industry" data-value="Home services"><b>C</b>Home services</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="industry" data-value="B2B or professional services"><b>D</b>B2B or professional services</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="industry" data-value="Other"><b>E</b>Other</button></div><input type="hidden" id="industry" name="industry" required><p class="err">Choose the closest option.</p></div>
+        </div>
+        <div class="q" data-q="6" hidden>
+          <div class="field"><h2><label for="market">What's your main market or city?</label></h2><input id="market" name="market" placeholder="Provo, UT" autocomplete="address-level2" required><p class="err">Enter your main market.</p></div>
+        </div>
+        <div class="q" data-q="7" hidden>
+          <div class="field group1"><h2 id="h-source">How do most of your new clients find you today?</h2><div class="choices" role="radiogroup" aria-labelledby="h-source"><button type="button" class="choice" role="radio" aria-checked="false" data-for="source" data-value="Referrals and word of mouth"><b>A</b>Referrals and word of mouth</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="source" data-value="Online listings or search"><b>B</b>Online listings or search</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="source" data-value="Paid ads"><b>C</b>Paid ads</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="source" data-value="Our own outreach"><b>D</b>Our own outreach</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="source" data-value="Not sure"><b>E</b>Not sure</button></div><input type="hidden" id="source" name="source" required><p class="err">Choose the closest option.</p></div>
+        </div>
+        <div class="q" data-q="8" hidden>
+          <fieldset class="field group" id="needs"><legend><h2>What do you need help with?</h2><p class="hint">Choose all that apply.</p></legend><div class="checks"><label class="check"><input type="checkbox" name="needs" value="Lead lists"> Lead lists</label><label class="check"><input type="checkbox" name="needs" value="Outreach campaigns"> Outreach campaigns</label><label class="check"><input type="checkbox" name="needs" value="CRM and automation"> CRM and automation</label><label class="check"><input type="checkbox" name="needs" value="Website creation and redesign"> Website creation and redesign</label><label class="check"><input type="checkbox" name="needs" value="Organic social media content and creative"> Organic social media content and creative</label><label class="check"><input type="checkbox" name="needs" value="Not sure yet"> Not sure yet</label></div><p class="err">Choose at least one.</p></fieldset>
+        </div>
+        <div class="q" data-q="9" hidden>
+          <div class="field"><h2><label for="challenge">What's the biggest thing holding back your growth right now?</label></h2><p class="hint">A sentence or two is plenty.</p><textarea id="challenge" name="challenge" maxlength="800" required></textarea><p class="err">Tell me a little about your biggest challenge.</p></div>
+        </div>
+        <div class="q" data-q="10" hidden>
+          <div class="field group1"><h2 id="h-heard">Last one: how did you hear about Evergreen Doors?</h2><div class="choices" role="radiogroup" aria-labelledby="h-heard"><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="Google search"><b>A</b>Google search</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="Facebook"><b>B</b>Facebook</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="Instagram"><b>C</b>Instagram</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="LinkedIn"><b>D</b>LinkedIn</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="Referral from someone I know"><b>E</b>Referral from someone I know</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="A message or call from Evergreen Doors"><b>F</b>A message or call from Evergreen Doors</button><button type="button" class="choice" role="radio" aria-checked="false" data-for="heard" data-value="Other"><b>G</b>Other</button></div><input type="hidden" id="heard" name="heard" required><p class="err">Choose the closest option.</p></div>
+        </div>
+        <div class="qnav">
+          <button class="qback" type="button" id="qback" disabled>&larr; Back</button>
+          <span class="enter" id="enterHint">or press Enter &#8629;</span>
+          <button class="btn" type="submit" id="qnext">Next <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
         </div>
       </form>
+      <p class="qfoot">Used only to prepare for our call and follow up. <a href="privacy.html">Privacy Policy</a></p>
     </div>
   </section>
 
@@ -208,21 +221,72 @@ footer{border-top:1px solid var(--line);padding:24px var(--gutter);font-size:14p
 
   function val(id){ return document.getElementById(id).value.trim(); }
   function check(field){
-    var el = field.querySelector("input,select,textarea");
     /* phone is optional, but a text-message opt-in needs a number to go with it */
     if (field.id === "phoneField") {
       var okPhone = !(document.getElementById("sms_consent").checked && val("phone") === "");
       field.classList.toggle("bad", !okPhone);
       return okPhone;
     }
-    var ok = field.classList.contains("group") ? field.querySelectorAll("input:checked").length > 0
-      : (!el.required || (el.value.trim() !== "" && (el.type !== "email" || emailRe.test(el.value.trim()))));
+    var ok;
+    if (field.classList.contains("group")) ok = field.querySelectorAll("input:checked").length > 0;
+    else {
+      var el = field.querySelector("input:not([type=checkbox]),select,textarea");
+      ok = !el.required || (el.value.trim() !== "" && (el.type !== "email" || emailRe.test(el.value.trim())));
+    }
     field.classList.toggle("bad", !ok);
     return ok;
   }
   form.querySelectorAll(".field").forEach(function(f){
     ["input","change"].forEach(function(t){ f.addEventListener(t, function(){ if (f.classList.contains("bad")) check(f); }); });
   });
+
+  /* ---------- one question at a time ---------- */
+  var qs = Array.prototype.slice.call(form.querySelectorAll(".q"));
+  var cur = 0, nextBtn = document.getElementById("qnext"), backBtn = document.getElementById("qback");
+  var arrow = nextBtn.querySelector("svg").outerHTML;
+  function show(i, focus){
+    qs[cur].hidden = true; cur = i; qs[cur].hidden = false;
+    var last = cur === qs.length - 1;
+    document.getElementById("qbar").style.width = (cur / qs.length * 100) + "%";
+    document.getElementById("qcount").textContent = "Question " + (cur + 1) + " of " + qs.length;
+    backBtn.disabled = cur === 0;
+    nextBtn.innerHTML = (last ? "Continue to pick a time " : (optional(qs[cur]) && isBlank(qs[cur]) ? "Skip " : "Next ")) + arrow;
+    document.getElementById("enterHint").hidden = !!qs[cur].querySelector("textarea,.choices,.checks");
+    if (focus !== false) {
+      var f = qs[cur].querySelector('[aria-checked=true]') || qs[cur].querySelector("input:not([type=hidden]),textarea,.choice");
+      if (f) f.focus({ preventScroll: true });
+    }
+  }
+  function optional(q){ return !!q.querySelector(".opt"); }
+  function isBlank(q){ var el = q.querySelector("input:not([type=hidden]):not([type=checkbox])"); return el && el.value.trim() === ""; }
+  form.querySelectorAll("input,textarea").forEach(function(el){
+    el.addEventListener("input", function(){ if (!qs[cur].contains(el)) return;
+      var last = cur === qs.length - 1;
+      if (!last) nextBtn.innerHTML = (optional(qs[cur]) && isBlank(qs[cur]) ? "Skip " : "Next ") + arrow; });
+  });
+  /* tap a choice: it's picked, and the form moves on by itself */
+  form.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var group = btn.parentNode;
+      group.querySelectorAll(".choice").forEach(function(c){ c.setAttribute("aria-checked", c === btn ? "true" : "false"); });
+      document.getElementById(btn.getAttribute("data-for")).value = btn.getAttribute("data-value");
+      check(btn.closest(".field"));
+      setTimeout(function(){ if (qs[cur].contains(btn)) go(); }, 220);
+    });
+  });
+  /* letter keys pick a choice (A, B, C...) */
+  form.addEventListener("keydown", function(e){
+    if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var opts = qs[cur].querySelectorAll(".choice"), k = e.key.toUpperCase().charCodeAt(0) - 65;
+    if (opts.length && e.key.length === 1 && k >= 0 && k < opts.length) { e.preventDefault(); opts[k].click(); }
+  });
+  backBtn.addEventListener("click", function(){ if (cur > 0) show(cur - 1); });
+  function go(){
+    var field = qs[cur].querySelector(".field");
+    if (field && !check(field)) { var f = field.querySelector("input:not([type=hidden]),textarea,.choice"); if (f) f.focus(); return; }
+    if (cur < qs.length - 1) { show(cur + 1); return; }
+    finish();
+  }
 
   function needs(){
     return Array.prototype.map.call(form.querySelectorAll("input[name=needs]:checked"), function(i){ return i.value; }).join(", ");
@@ -318,18 +382,20 @@ footer{border-top:1px solid var(--line);padding:24px var(--gutter);font-size:14p
     init();
   }
 
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var fields = Array.prototype.slice.call(form.querySelectorAll(".field"));
-    var bad = fields.filter(function(f){ return !check(f); });
-    if (bad.length) { bad[0].querySelector("input,select,textarea").focus(); return; }
+  form.addEventListener("submit", function(e){ e.preventDefault(); go(); });
+
+  function finish(){
+    var bad = qs.filter(function(q){ var f = q.querySelector(".field"); return f && !check(f); });
+    if (bad.length) { show(qs.indexOf(bad[0])); return; }
+    document.getElementById("qbar").style.width = "100%";
     sendLead();
     track("generate_lead", { form_name: "booking_questions" });
     showCalendar();
     step1.hidden = true; step2.hidden = false;
     window.scrollTo(0, 0);
     document.getElementById("t-title").focus();
-  });
+  }
+  show(0, false);
 
   /* Google Analytics events. No names, emails, or answers are sent, only that the step happened. */
   var tracked = {};
@@ -346,7 +412,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--gutter);font-size:14p
   });
 
   document.getElementById("editBtn").addEventListener("click", function(){
-    step2.hidden = true; step1.hidden = false; window.scrollTo(0, 0);
+    step2.hidden = true; step1.hidden = false; window.scrollTo(0, 0); show(0);
   });
 })();
 </script>
