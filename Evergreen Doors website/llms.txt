@@ -13,8 +13,7 @@
 - Prices are given on the first call.
 
 ## Pages
-- [Websites for home service companies](https://evergreendoorsmarketing.com/websites.html): what's included, how it works, common questions
-- [Services](https://evergreendoorsmarketing.com/services.html): website care, SEO for Google Maps, lead lists, outreach and social content
+- [Websites and services](https://evergreendoorsmarketing.com/services.html): what's in a website, website care, SEO for Google Maps, lead lists, outreach, every city served, common questions
 - [My work](https://evergreendoorsmarketing.com/work.html): websites built so far, including a practice site for a made-up plumber
 - [Book a call](https://evergreendoorsmarketing.com/book.html): a 20-minute info call
 - [Home](https://evergreendoorsmarketing.com/): what I build, how it works, care and SEO, plus lead lists, outreach and social content
